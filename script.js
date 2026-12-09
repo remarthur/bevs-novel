@@ -1,4 +1,4 @@
-const API_BASE = "https://bevs-novel.onrender.com";
+const API_BASE = "[https://bevs-novel.onrender.com](https://bevs-novel.onrender.com)";
 
 // Comments State & Elements
 let novelComments = JSON.parse(localStorage.getItem("readingNookComments") || "{}");
