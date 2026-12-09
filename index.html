@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bevs Novel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6F1',
+            parchment: '#F3ECE3',
+            ink: '#1E1B18',
+            muted: '#685F58',
+            terracotta: '#B5583E',
+            terracottaDark: '#94432C',
+            sand: '#E6DDD2',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle paper texture & custom animations for literary book covers */
+    body {
+      background-color: #FAF6F1;
+      color: #1E1B18;
+      background-image: radial-gradient(rgba(181, 88, 62, 0.05) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    .book-spine-shadow {
+      box-shadow:
+        inset 10px 0 18px rgba(0, 0, 0, 0.22),
+        inset 2px 0 3px rgba(255, 255, 255, 0.25),
+        0 14px 28px -10px rgba(30, 27, 24, 0.22);
+    }
+
+    .book-card:hover .book-cover-art {
+      transform: translateY(-6px) rotate(-1deg);
+    }
+
+    .book-cover-art {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hide scrollbar for horizontal filter strip on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta/20 selection:text-ink min-h-screen flex flex-col">
+
+  <!-- Top Editorial Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-terracotta text-white flex items-center justify-center shadow-sm group-hover:bg-terracottaDark transition-colors">
+          <!-- Open Book SVG Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </span>
+        <div>
+          <span class="font-serif font-bold text-lg tracking-tight text-ink block leading-none">Bevs Novel</span>
+          <span class="text-[11px] uppercase tracking-widest text-muted font-medium">For you</span>
+        </div>
+      </a>
+
+      <!-- Reading List / Favorites Drawer Toggle -->
+      <button id="openSavedBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-sand hover:border-terracotta text-sm font-medium text-ink shadow-sm transition-all active:scale-95">
+        <svg class="w-4 h-4 text-terracotta" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
+        </svg>
+        <span>Fav ni Bev</span>
+        <span id="savedCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-semibold rounded-full bg-terracotta text-white">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero & Editorial Intro -->
+  <section class="pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6 lg:px-8 border-b border-sand/80 bg-gradient-to-b from-parchment/70 to-cream">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mx-auto text-center mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-terracotta/10 text-terracotta text-xs font-semibold uppercase tracking-widest mb-4">
+          <span id="heroBadgeCount">11 Handpicked Stories</span>
+          <span>&bull;</span>
+          <span>Literary Shelf</span>
+        </span>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-ink tracking-tight leading-[1.15] mb-4">
+          Beverly's Novel
+        </h1>
+        <p class="text-muted text-base sm:text-lg leading-relaxed">
+          Made this for you since you love reading.
+        </p>
+      </div>
+
+      <!-- Featured Book Spotlight Banner -->
+      <div id="featuredBanner" class="rounded-3xl bg-white border border-sand p-6 sm:p-8 shadow-sm mb-10 relative overflow-hidden">
+        <!-- Decorative Corner Glow -->
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-terracotta/5 pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8 relative z-10">
+          <!-- Featured Cover Art Container -->
+          <div id="featuredCoverSlot" class="w-40 sm:w-44 h-56 sm:h-60 shrink-0 rounded-xl book-spine-shadow overflow-hidden"></div>
+
+          <div class="flex-1 text-center md:text-left">
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2.5">
+              <span class="px-3 py-0.5 rounded-full bg-amber-100/80 text-amber-900 text-xs font-semibold tracking-wide uppercase">
+                &#9733; Spotlight Selection
+              </span>
+              <span id="featuredGenre" class="text-xs font-semibold uppercase tracking-wider text-terracotta"></span>
+            </div>
+            <h2 id="featuredTitle" class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-1"></h2>
+            <p id="featuredAuthor" class="text-sm font-medium text-muted mb-3"></p>
+            <blockquote id="featuredQuote" class="font-serif italic text-ink/85 text-base sm:text-lg border-l-2 border-terracotta pl-4 py-0.5 mb-4 max-w-2xl mx-auto md:mx-0"></blockquote>
+            <p id="featuredDesc" class="text-sm sm:text-base text-muted leading-relaxed mb-5 max-w-2xl"></p>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <button id="featuredInspectBtn" class="px-5 py-2.5 rounded-full bg-ink hover:bg-terracotta text-white text-sm font-medium transition-colors shadow-sm">
+                Read Story &amp; Synopsis
+              </button>
+              <button id="featuredBookmarkBtn" class="px-4 py-2.5 rounded-full bg-parchment hover:bg-sand/70 text-ink text-sm font-medium transition-colors inline-flex items-center gap-2">
+                <span id="featuredBookmarkIcon">&#9825;</span>
+                <span id="featuredBookmarkText">Save to Reading List</span>
+              </button>
+              <button id="shuffleFeaturedBtn" class="px-3.5 py-2.5 rounded-full border border-sand hover:border-ink/30 text-muted hover:text-ink text-xs font-medium transition-colors" title="Highlight another novel">
+                &#8635; Shuffle Spotlight
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Category Filter Controls -->
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by novel title, author, or mood..."
+            aria-label="Search novels"
+            class="w-full pl-11 pr-10 py-3 rounded-full bg-white border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 outline-none text-sm text-ink placeholder:text-muted/70 shadow-sm transition-all"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink text-lg leading-none" aria-label="Clear search">&times;</button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="filterButtons">
+          <button data-filter="all" id="allBooksFilterBtn" class="filter-btn active shrink-0 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-terracotta text-white border border-terracotta shadow-sm transition-all">
+            All Books (11)
+          </button>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Bookshelf Grid -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <div class="flex items-center justify-between mb-6">
+      <p id="resultsCounter" class="text-sm text-muted font-medium">Showing all 11 novels</p>
+      <div class="flex items-center gap-2 text-xs text-muted">
+        <span>Sort:</span>
+        <select id="sortSelect" class="bg-white border border-sand rounded-lg px-2.5 py-1.5 text-ink font-medium outline-none focus:border-terracotta">
+          <option value="curated">Curated Order</option>
+          <option value="title">Title (A–Z)</option>
+          <option value="author">Author (A–Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Responsive Grid -->
+    <div id="novelGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+      <!-- Novel cards dynamically injected via JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-sand">
+      <div class="w-14 h-14 rounded-2xl bg-parchment text-terracotta mx-auto flex items-center justify-center mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <h3 class="font-serif text-xl font-bold text-ink mb-1">No matching novels found</h3>
+      <p class="text-sm text-muted max-w-md mx-auto mb-5">Try searching another title, author name (like Jonaxx or Ali Hazelwood), or reset your category filter.</p>
+      <button id="resetFiltersBtn" class="px-5 py-2.5 rounded-full bg-terracotta text-white text-sm font-medium hover:bg-terracottaDark transition-colors">
+        Show All Books
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-sand bg-parchment/50 py-8 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+      <p class="font-serif italic text-ink">"A room without books is like a body without a soul."</p>
+      <p>Novel</p>
+    </div>
+  </footer>
+
+  <!-- Rich Novel Details, Chapter Reader & Comments Modal -->
+  <div id="novelModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/60 backdrop-blur-sm transition-opacity">
+    <div class="bg-cream border border-sand rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+      <button id="closeModalBtn" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-sand flex items-center justify-center text-ink text-xl leading-none shadow-sm transition-transform hover:scale-105" aria-label="Close modal">
+        &times;
+      </button>
+
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
+          <!-- Illustrated Book Cover in Modal -->
+          <div id="modalCoverSlot" class="w-40 h-56 shrink-0 rounded-xl book-spine-shadow overflow-hidden"></div>
+
+          <div class="flex-1 text-center sm:text-left">
+            <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-terracotta/10 text-terracotta text-xs font-semibold uppercase tracking-wider mb-2"></span>
+            <h2 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight mb-1"></h2>
+            <p id="modalAuthor" class="text-sm sm:text-base font-medium text-muted mb-4"></p>
+
+            <!-- Mood / Trope Tags -->
+            <div id="modalTags" class="flex flex-wrap justify-center sm:justify-start gap-1.5 mb-5"></div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap justify-center sm:justify-start gap-2.5">
+              <button id="modalBookmarkBtn" class="px-4 py-2 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-medium transition-colors inline-flex items-center gap-1.5 shadow-sm">
+                <span id="modalBookmarkIcon">&#9825;</span>
+                <span id="modalBookmarkText">Add to Reading List</span>
+              </button>
+              <button id="copyShareBtn" class="px-4 py-2 rounded-full bg-white hover:bg-parchment border border-sand text-ink text-xs sm:text-sm font-medium transition-colors inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copyShareText">Copy Recommendation</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-sand my-6" />
+
+        <!-- Memorable Quote Box -->
+        <div class="bg-parchment/80 border border-sand rounded-2xl p-4 sm:p-5 mb-5">
+          <span class="text-[11px] uppercase tracking-widest text-terracotta font-semibold block mb-1">Excerpt &amp; Atmosphere</span>
+          <blockquote id="modalQuote" class="font-serif italic text-ink text-base sm:text-lg leading-relaxed"></blockquote>
+        </div>
+
+        <!-- Full Synopsis -->
+        <div class="mb-6">
+          <h3 class="text-xs uppercase tracking-widest text-muted font-bold mb-2">Synopsis &amp; Story Overview</h3>
+          <p id="modalSynopsis" class="text-ink/90 text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <!-- Built-in 3-Chapter Paged Story Reader Section -->
+        <div id="modalReaderSection" class="hidden pt-6 border-t border-sand mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-terracotta font-semibold block">Full Story Reader</span>
+              <h3 class="font-serif text-lg font-bold text-ink">Read by Chapter &amp; Page</h3>
+            </div>
+            <!-- Chapter Tabs -->
+            <div id="chapterTabs" class="flex items-center gap-1.5 bg-parchment p-1 rounded-full border border-sand self-start sm:self-auto">
+              <!-- Chapter buttons injected dynamically -->
+            </div>
+          </div>
+
+          <article class="bg-white border border-sand rounded-2xl p-5 sm:p-7 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-sand/70">
+              <h4 id="chapterHeading" class="font-serif text-xl sm:text-2xl font-bold text-ink"></h4>
+              <span id="pageCounterBadge" class="px-3 py-1 rounded-full bg-parchment border border-sand text-xs font-semibold text-terracotta">
+                Page 1 of 1
+              </span>
+            </div>
+
+            <!-- Single Separated Story Page -->
+            <div id="chapterBody" class="min-h-[180px] py-2 space-y-4 text-ink/90 text-sm sm:text-[15px] leading-relaxed"></div>
+
+            <!-- Page Selector Pills -->
+            <div id="pagePills" class="flex flex-wrap items-center gap-1.5 mt-6 pt-4 border-t border-sand/60">
+              <!-- Page buttons injected dynamically -->
+            </div>
+
+            <!-- Page & Chapter Navigation -->
+            <div class="mt-4 pt-4 border-t border-sand/70 flex flex-wrap items-center justify-between gap-2">
+              <button id="prevPageBtn" class="px-3.5 py-1.5 rounded-full border border-sand text-xs font-medium text-muted hover:text-ink hover:border-terracotta disabled:opacity-40 disabled:pointer-events-none transition-colors">
+                &larr; Prev Page
+              </button>
+              <span id="chapterProgressLabel" class="text-xs text-muted font-medium">Chapter 1 of 3 &bull; Page 1</span>
+              <button id="nextPageBtn" class="px-3.5 py-1.5 rounded-full bg-terracotta text-white text-xs font-medium hover:bg-terracottaDark disabled:opacity-40 disabled:pointer-events-none transition-colors">
+                Next Page &rarr;
+              </button>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-sand/50 flex items-center justify-between text-xs">
+              <button id="prevChapterBtn" class="font-medium text-muted hover:text-ink disabled:opacity-40 disabled:pointer-events-none transition-colors">
+                &laquo; Previous Chapter
+              </button>
+              <button id="nextChapterBtn" class="font-medium text-terracotta hover:text-terracottaDark disabled:opacity-40 disabled:pointer-events-none transition-colors">
+                Next Chapter &raquo;
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Reader Comments Section -->
+        <div id="modalCommentsSection" class="pt-6 border-t border-sand">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-terracotta font-semibold block">Reader Notes</span>
+              <h3 class="font-serif text-lg font-bold text-ink">Comments <span id="commentCountLabel" class="text-sm font-sans font-medium text-muted">(0)</span></h3>
+            </div>
+          </div>
+
+          <!-- Comment Form -->
+          <form id="commentForm" class="bg-white border border-sand rounded-2xl p-4 mb-5 space-y-3 shadow-xs">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input
+                type="text"
+                id="commentAuthorInput"
+                maxlength="40"
+                placeholder="Name mo langga"
+                class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 outline-none text-sm text-ink placeholder:text-muted/70"
+              />
+              <span id="commentChapterTag" class="hidden self-center px-3 py-1 rounded-full bg-parchment border border-sand text-[11px] font-medium text-muted shrink-0"></span>
+            </div>
+            <textarea
+              id="commentTextInput"
+              rows="3"
+              maxlength="600"
+              required
+              placeholder="Share your thoughts..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sand focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 outline-none text-sm text-ink placeholder:text-muted/70 resize-y"
+            ></textarea>
+            <div class="flex items-center justify-between gap-3">
+              <span id="commentCharCount" class="text-[11px] text-muted">0 / 600</span>
+              <button type="submit" class="px-4 py-2 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-medium transition-colors shadow-sm">
+                Post Comment
+              </button>
+            </div>
+          </form>
+
+          <!-- Comments List -->
+          <div id="commentsList" class="space-y-3">
+            <!-- Comments injected dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Reading List / Bookmarks Drawer -->
+  <div id="savedDrawerOverlay" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-xs">
+    <div id="savedDrawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-cream border-l border-sand shadow-2xl p-6 flex flex-col transform translate-x-full transition-transform duration-300">
+      <div class="flex items-center justify-between pb-4 border-b border-sand">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-ink">Your Reading List</h2>
+          <p class="text-xs text-muted">Saved locally in your browser</p>
+        </div>
+        <button id="closeSavedBtn" class="w-9 h-9 rounded-full bg-white border border-sand flex items-center justify-center text-ink text-xl hover:bg-parchment" aria-label="Close drawer">&times;</button>
+      </div>
+
+      <div id="savedListContainer" class="flex-1 overflow-y-auto py-4 space-y-3">
+        <!-- Saved books injected here -->
+      </div>
+
+      <div class="pt-4 border-t border-sand flex items-center justify-between gap-3">
+        <button id="clearSavedBtn" class="text-xs text-muted hover:text-terracotta font-medium">Clear all saved</button>
+        <button id="copyReadingListBtn" class="px-4 py-2 rounded-full bg-ink text-white text-xs font-medium hover:bg-terracotta transition-colors">
+          Copy List to Clipboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied to clipboard
+  </div>
+
+  <script>
+    // Complete dataset of novels with custom SVG emblem motifs, palettes, quotes, synopses, and full chapters
+    const novels = [
+      {
+        id: "after-the-rain-a-warm-cup",
+        title: "After the Rain, A Warm Cup",
+        author: "Original Shelf Edition",
+        category: "Cozy & Healing",
+        palette: { bg: "linear-gradient(155deg, #C7744E 0%, #7C3D22 100%)", accent: "#FCECE4", text: "#FFF9F6" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M22 38h28v11a14 14 0 01-28 0V38z"/>
+          <path d="M50 41h6a5 5 0 010 10h-6"/>
+          <path d="M28 24c0 3 2.5 3 2.5 6M36 22c0 3 2.5 3 2.5 6M44 24c0 3 2.5 3 2.5 6"/>
+        </svg>`,
+        quote: "You don't have to finish the whole room today. Pick up one box. Put two things away. Call it a win.",
+        shortDesc: "A coastal café barista and an overwhelmed archivist find quiet healing over ginger-lemongrass tea and rainy afternoons.",
+        synopsis: "After walking away from a burnout-inducing accounting job in Manila, Mikaela finds gentle rhythm running a quiet coastal café called Kape at Pahinga. When Theo—a guarded researcher sorting through his late grandfather's workshop—steps in out of the afternoon rain, two exhausted souls discover how steady company and unhurried warmth mend what deadlines broke.",
+        tags: ["Cozy & Healing", "3 Chapters", "Coastal Café", "Slow Burn"],
+        chapters: [
+          {
+            title: "Chapter 1: The Corner Counter",
+            paragraphs: [
+              "The afternoon rain in Santa Barbara never arrived with dramatic thunder; it crept in sideways off the water, turning corrugated roofs into low, steady drums and softening the edges of the streetlamps along the highway. Inside Kape at Pahinga, a narrow café tucked between a hardware supply shop and a quiet bakery, the air smelled of roasted barako, damp canvas, and toasted pandesal.",
+              "Mikaela wiped the same spot on the wooden counter for the third time. A month ago, she had walked out of a hospital accounting office in Manila with two cardboard boxes, an exhausted nervous system, and a realization that measuring every hour in spreadsheets had left her unable to feel the morning sun. Moving back to her aunt’s old house near the coast hadn't fixed everything overnight—her sleep still came in shallow, interrupted waves, and heavy mornings still arrived without warning—but the rhythm of making coffee for people who weren't rushing to an emergency room gave her hands something gentle to do.",
+              "At 4:15 p.m., the brass bell above the door gave a muffled clink. A man stepped in shaking out a black umbrella, water pooling around his worn canvas shoes. He looked to be in his late twenties, wearing a faded olive overshirt over a plain gray tee, carrying a canvas tote whose strap was held together by a neat square knot. His shoulders sat high, as if he had been bracing against wind—or deadlines—for hours.",
+              "\"Still open?\" he asked, his voice quiet and slightly raspy, like someone who had spent the day reading notes aloud or holding back coughs.",
+              "\"Until seven,\" Mikaela said, offering an easy smile that didn't demand anything back. \"Unless the rain washes the road out, and even then, the power usually holds.\"",
+              "He let out a short, surprised breath that almost sounded like a laugh. \"Good to know. Do you have anything warm that won't make my hands shake worse than they already do?\"",
+              "\"We have ginger-lemongrass tea with calamansi and honey,\" Mikaela suggested, leaning lightly against the espresso machine. \"Or a half-caff latte if you need a nudge without the jitters.\"",
+              "\"Ginger-lemongrass,\" he decided immediately, setting his tote onto the stool beside him. \"Large, if you do sizes. It's been one of those weeks where everything feels loud.\"",
+              "\"I hear you,\" she said, reaching for a thick ceramic mug. \"Heavy days love to show up all at once.\"",
+              "As she steeped the dried ginger root and bruised lemongrass stalks, she watched him from the corner of her eye. He didn't pull out a phone or open a laptop. Instead, he stared at the condensation beading on the front window, tracing an imaginary line with one thumb against the wood of the counter. When people came in with that posture—jaw tight, eyes distant—Mikaela knew better than to force bright small talk. Sometimes quiet company was the real medicine.",
+              "She set the steaming mug down in front of him along with a small saucer holding a wedge of calamansi and a folded napkin. \"Careful. The ceramic holds heat like a grudge.\"",
+              "He wrapped both palms around the cup, letting the warmth soak into his knuckles before taking a cautious sip. His eyebrows lifted slightly. \"Okay. That actually cuts right through the cold.\"",
+              "\"Secret ingredient is patience,\" Mikaela teased softly. \"And not rushing the steep.\"",
+              "\"I'm terrible at not rushing,\" he admitted, glancing up with tired dark eyes that softened as he looked at the little hand-lettered chalkboard menu behind her. \"I'm Theo. I'm staying two streets over for a few weeks to finish sorting through my grandfather's old workshop and manuscripts before my cousin lists the property.\"",
+              "\"Mikaela,\" she replied, resting her forearms on the counter. \"Sounds like a lot of dust and old paper.\"",
+              "\"Mostly boxes of brass calipers, half-finished wooden models, and notebooks written in cursive that looks like an electrocardiogram,\" Theo said, a faint, genuine smile finally reaching his eyes. \"Half the time I feel like an archivist, and the other half I feel like I'm failing a test nobody scheduled.\"",
+              "\"You don't have to finish the whole room today,\" Mikaela told him gently. \"Pick up one box. Put two things away. Call it a win.\"",
+              "Theo looked down into his tea, watching a tiny curl of steam rise. \"You say that like you've practiced it.\"",
+              "\"I have,\" she said honestly. \"Usually right after burning toast or forgetting why I walked into the kitchen.\"",
+              "Outside, the rain tapped a steady, unhurried rhythm against the glass. Inside, the hum of the refrigerator and the soft hiss of hot water filled the space between them—not awkward, not heavy, just settled. Theo took another slow drink, his shoulders dropping an inch as the warmth worked its way inward, and for the first time all afternoon, the quiet didn't feel like an empty room. It felt like a place to rest."
+            ]
+          },
+          {
+            title: "Chapter 2: Pages Left Unfinished",
+            paragraphs: [
+              "By Thursday of the following week, Theo's wet umbrella had earned its own corner beside the umbrella stand, and Mikaela no longer needed to ask what he wanted when the door chimed at half past four. She would already have the kettle whistling and two bruised stalks of lemongrass waiting on the cutting board.",
+              "On the fifth afternoon, Theo brought one of his grandfather's leather-bound notebooks with him, setting it carefully beside his napkin like a fragile bird. Ink stains feathered across the worn cover, and pale blue ribbons marked pages near the middle.",
+              "\"Progress report?\" Mikaela asked, sliding a small plate of warm banana bread across the wood. \"On the house. My aunt baked three loaves and claims I look too thin.\"",
+              "\"Tell your aunt she's a lifesaver,\" Theo said, breaking off a corner before opening the notebook. \"I found out why my grandfather stopped writing his coastal weather logs in 1998. I thought he'd gotten sick or given up on the project.\"",
+              "Mikaela leaned forward, resting her chin in one palm. \"And?\"",
+              "\"He didn't quit,\" Theo said softly, turning the notebook so she could see the slanted handwriting. \"My grandmother broke her hip that winter. The entries shift from wind speeds and tide charts to soup recipes, physical therapy exercises, and notes on which songs helped her fall asleep. He traded his grand life's work for taking care of someone he loved—and he never once wrote about it like a loss.\"",
+              "Silence settled between them, warm and thick like the steam rising from Theo's cup. Mikaela felt an unexpected tightness behind her ribs. For months after leaving Manila, she had carried a quiet shame for stepping off the ladder she had spent years climbing, as if choosing stillness meant admitting defeat.",
+              "\"Maybe some things aren't unfinished,\" Mikaela murmured, looking at the neat rows of recipes in the margin. \"Maybe they just changed shape.\"",
+              "Theo looked up from the page, his gaze steady and surprisingly clear. \"I spent two years in Cebu thinking if I wasn't constantly producing something measurable, I was disappearing. Sitting in that dusty workshop this week... I realized I didn't even know what I liked doing when nobody was grading me.\"",
+              "\"Well,\" Mikaela said, picking up a stray piece of chalk from behind the register and nudging it toward him, \"you're pretty good at drinking tea without checking your watch. And our daily specials board looks tragic. Want to draw a crooked coffee cup on it while I lock the back storage?\"",
+              "Theo stared at the chalk, then let out a real, unguarded laugh that made the corners of his eyes crinkle. \"You're risking your café's entire aesthetic.\"",
+              "\"I like living dangerously,\" she replied, turning toward the back hall with a lightness in her step she hadn't felt since spring."
+            ]
+          },
+          {
+            title: "Chapter 3: Sunlight on the Seawall",
+            paragraphs: [
+              "The rain finally broke on a Saturday morning, leaving the sky washed a pale, clean blue and the air smelling faintly of salt and wet tamarind leaves. Because Kape at Pahinga didn't open until ten on weekends, Mikaela walked down to the concrete seawall at seven with two paper cups of barako and a paper bag of pan de coco.",
+              "Theo was already sitting near the end of the wall, a wooden crate beside him packed neatly with bound notebooks and brass instruments wrapped in cloth. Without the weight of boxes hanging over him, he looked younger—sunlight catching the edges of his dark hair, his posture easy against the morning breeze.",
+              "\"You're early,\" he said as she approached, shifting over to make room on the warm concrete.",
+              "\"You looked like someone who might try to sneak out of town without saying goodbye,\" Mikaela teased, handing him a cup.",
+              "Theo accepted it, his fingers brushing hers for a fraction of a second before wrapping around the cardboard sleeve. \"Actually, I pushed my ferry ticket back a week. My cousin agreed to let me catalog the remaining models at my own pace, and... I wasn't quite ready to give up my four-o'clock table.\"",
+              "Mikaela looked out over the calm water, where small outrigger boats rocked gently against the tide. A familiar flutter rose in her chest—not the sharp, breathless panic she used to mistake for excitement, but something slower, steadier, like sunlight warming stone.",
+              "\"Good,\" she said simply, taking a sip of coffee. \"Because I just bought a whole box of chalk, and the specials board still needs work.\"",
+              "Theo smiled, leaning back on one hand as the morning sun climbed higher over the bay. \"Then I guess I'll see you at four.\""
+            ]
+          }
+        ]
+      },
+      {
+        id: "dosage-of-serotonin",
+        title: "Dosage of Serotonin",
+        author: "INKSTEADY",
+        category: "Wattpad & Local",
+        palette: { bg: "linear-gradient(155deg, #D98263 0%, #9E4229 100%)", accent: "#FDE8DF", text: "#FFF9F6" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="40" cy="40" r="14"/>
+          <path d="M40 12v8M40 60v8M12 40h8M60 40h8M20.2 20.2l5.7 5.7M54.1 54.1l5.7 5.7M59.8 20.2l-5.7 5.7M25.9 54.1l-5.7 5.7"/>
+        </svg>`,
+        quote: "Even on the heaviest days, a single person's warmth can become the quiet medicine your heart was waiting for.",
+        shortDesc: "An intimate story of emotional healing, quiet comfort, and finding light through human connection.",
+        synopsis: "Penned by beloved Wattpad author INKSTEADY, Dosage of Serotonin explores the fragile beauty of mental wellness, vulnerability, and companionship. As its characters navigate personal storms and unspoken fears, they discover that healing rarely happens overnight—sometimes it begins with a steady, reassuring presence beside you.",
+        tags: ["Emotional Healing", "Comfort Read", "Filipino Fiction", "Slow Burn"]
+      },
+      {
+        id: "the-love-hypothesis",
+        title: "The Love Hypothesis",
+        author: "Ali Hazelwood",
+        category: "Contemporary Romance",
+        palette: { bg: "linear-gradient(155deg, #D6687E 0%, #8E2C42 100%)", accent: "#FCE7EB", text: "#FFF8F9" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M30 16h20M34 16v16l-13 24a4 4 0 003.5 6h31a4 4 0 003.5-6L46 32V16"/>
+          <path d="M26 48h28"/>
+        </svg>`,
+        quote: "There is nothing scientific about the way my heart reacts every time you walk into the lab.",
+        shortDesc: "A fake-dating pact between a Ph.D. candidate and Stanford's most notoriously stoic young professor.",
+        synopsis: "When third-year Ph.D. candidate Olive Smith panics and kisses the first man she sees to convince her best friend she's over her ex, she accidentally locks lips with Dr. Adam Carlsen—a brilliant, intimidating professor known for making grad students cry. To keep up the charade, they enter a fake-dating agreement that quickly defies every hypothesis Olive had about love.",
+        tags: ["STEM Romance", "Fake Dating", "Grumpy x Sunshine", "Witty"]
+      },
+      {
+        id: "love-theoretically",
+        title: "Love, Theoretically",
+        author: "Ali Hazelwood",
+        category: "Contemporary Romance",
+        palette: { bg: "linear-gradient(155deg, #577CA3 0%, #2C4663 100%)", accent: "#E3EFFB", text: "#F7FBFF" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <ellipse cx="40" cy="40" rx="26" ry="10" transform="rotate(30 40 40)"/>
+          <ellipse cx="40" cy="40" rx="26" ry="10" transform="rotate(-30 40 40)"/>
+          <ellipse cx="40" cy="40" rx="26" ry="10" transform="rotate(90 40 40)"/>
+          <circle cx="40" cy="40" r="3.5" fill="currentColor"/>
+        </svg>`,
+        quote: "In every parallel universe, every model, and every equation—it was always going to be you.",
+        shortDesc: "Rival physicists clash over a coveted faculty position while hiding double lives.",
+        synopsis: "Theoretical physicist Elsie Hannaway spends her days grading papers as an underpaid adjunct professor and her evenings working as a professional fake girlfriend. Her carefully compartmentalized life unravels when Jack Smith—the brooding experimental physicist who torpedoed her mentor's career—turns out to be the brother of her favorite client and sits on the hiring committee for her dream job.",
+        tags: ["Academic Rivals", "STEM Romance", "Secret Identity", "Banter"]
+      },
+      {
+        id: "convenience-store-by-the-sea",
+        title: "The Convenience Store by the Sea",
+        author: "Sonoko Machida",
+        category: "Cozy & Healing",
+        palette: { bg: "linear-gradient(155deg, #4E93A6 0%, #245B6B 100%)", accent: "#DFF3F8", text: "#F6FCFE" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M14 52c8-6 16-6 24 0s16 6 28 0"/>
+          <path d="M14 60c8-6 16-6 24 0s16 6 28 0"/>
+          <path d="M26 36a14 14 0 0128 0"/>
+        </svg>`,
+        quote: "Beneath the fluorescent hum of a seaside shop, warm rice balls and quiet kindness mend weary souls.",
+        shortDesc: "A charming coastal convenience store where locals find comfort food, warmth, and second beginnings.",
+        synopsis: "Set in the port town of Moji, Tenderness is a 24-hour convenience store run by a magnetic manager whose gentle wisdom draws in lonely regulars, struggling artists, and heartbroken neighbors. Through interconnected vignettes filled with Japanese comfort food and ocean breezes, ordinary lives are quietly transformed.",
+        tags: ["Japanese Fiction", "Slice of Life", "Heartwarming", "Coastal"]
+      },
+      {
+        id: "tales-from-the-cafe",
+        title: "Tales from the Café",
+        author: "Toshikazu Kawaguchi",
+        category: "Cozy & Healing",
+        palette: { bg: "linear-gradient(155deg, #96724C 0%, #543B20 100%)", accent: "#F5EAE0", text: "#FCF9F5" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M22 36h28v12a14 14 0 01-28 0V36z"/>
+          <path d="M50 39h6a5 5 0 010 10h-6"/>
+          <path d="M30 22c0 4 3 4 3 8M40 20c0 4 3 4 3 8"/>
+        </svg>`,
+        quote: "The present never changes, yet one conversation before the coffee grows cold can change a heart forever.",
+        shortDesc: "Four visitors sit in a magical Tokyo café chair that lets them revisit the past before their coffee cools.",
+        synopsis: "Returning to the back-alley Tokyo café Funiculi Funicula, four new guests take the legendary seat that allows time travel—under strict rules: they cannot alter the present, they cannot leave the chair, and they must drink their coffee before it turns cold. A tender meditation on grief, forgiveness, and unspoken love.",
+        tags: ["Magical Realism", "Time Travel", "Bittersweet", "Japanese Fiction"]
+      },
+      {
+        id: "it-ends-with-us",
+        title: "It Ends with Us",
+        author: "Colleen Hoover",
+        category: "Contemporary Romance",
+        palette: { bg: "linear-gradient(155deg, #BD6482 0%, #732942 100%)", accent: "#FBE6EE", text: "#FFF8FB" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M40 58V34"/>
+          <path d="M40 34c-8-10-18-6-16 4 2 8 16 8 16-4z"/>
+          <path d="M40 34c8-10 18-6 16 4-2 8-16 8-16-4z"/>
+          <path d="M40 26c-5-10 5-14 0 0z"/>
+        </svg>`,
+        quote: "It takes courage to love someone, and even greater courage to choose yourself when love hurts.",
+        shortDesc: "A deeply moving portrait of resilience, breaking generational cycles, and impossible choices.",
+        synopsis: "Lily Bloom moves to Boston to open her dream flower shop and meets charismatic neurosurgeon Ryle Kincaid. Just as their relationship deepens, painful memories resurface and Atlas Corrigan—her first love from a difficult past—reappears, forcing Lily to make the hardest decision of her life.",
+        tags: ["Emotional Drama", "Resilience", "Bestseller", "First Love"]
+      },
+      {
+        id: "pursuing-our-freedom",
+        title: "Pursuing Our Freedom",
+        author: "Alluringli",
+        category: "Wattpad & Local",
+        palette: { bg: "linear-gradient(155deg, #6E916A 0%, #3A5737 100%)", accent: "#E6F3E5", text: "#F7FCF7" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M18 46c10-14 22-14 30-4"/>
+          <path d="M34 42c10-14 22-14 30-4"/>
+          <path d="M24 54h32"/>
+        </svg>`,
+        quote: "Loving you meant learning how to fly without clipping each other's wings.",
+        shortDesc: "A poignant coming-of-age journey about youth, independence, and fighting for love against expectations.",
+        synopsis: "Written by Alluringli, Pursuing Our Freedom captures the raw ache of growing up under heavy expectations while chasing personal autonomy. Two souls bound by shared dreams and unspoken devotion must decide what freedom truly costs when the world tries to dictate their path.",
+        tags: ["New Adult", "Coming of Age", "Filipino Fiction", "Angst & Hope"]
+      },
+      {
+        id: "under-the-roaring-thunders",
+        title: "Under the Roaring Thunders",
+        author: "INERYS",
+        category: "Wattpad & Local",
+        palette: { bg: "linear-gradient(155deg, #525E7A 0%, #232A3D 100%)", accent: "#E1E7F5", text: "#F6F8FC" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M24 44h30a10 10 0 000-20 14 14 0 00-27-3A11 11 0 0024 44z"/>
+          <path d="M41 44l-6 11h8l-5 11"/>
+        </svg>`,
+        quote: "Even when the skies tore open above us, I never once let go of your hand.",
+        shortDesc: "Stormy emotions, fierce loyalty, and dramatic romance collide in an unforgettable test of devotion.",
+        synopsis: "Crafted by INERYS, Under the Roaring Thunders immerses readers in high-stakes emotion, guarded hearts, and relentless devotion. Amid secrets and turbulent trials, two individuals discover that the fiercest storms often reveal the truest shelter.",
+        tags: ["Dramatic Romance", "High Tension", "Filipino Fiction", "Devotion"]
+      },
+      {
+        id: "sunburned-heart",
+        title: "Sunburned Heart",
+        author: "Jonaxx",
+        category: "Wattpad & Local",
+        palette: { bg: "linear-gradient(155deg, #DC934B 0%, #995314 100%)", accent: "#FDF0E1", text: "#FFFBF6" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="40" cy="42" r="13"/>
+          <path d="M16 42h6M58 42h6M40 18v6M23 25l4 4M57 25l-4 4"/>
+          <path d="M14 56h52"/>
+        </svg>`,
+        quote: "Like salt on skin after a long summer afternoon, some memories never truly wash away.",
+        shortDesc: "A sun-drenched tale of lingering feelings, coastal nostalgia, and undeniable second-chance chemistry.",
+        synopsis: "From iconic Filipino romance author Jonaxx, Sunburned Heart blends vivid provincial warmth, passionate tension, and unforgettable character dynamics. Set against golden horizons and lingering summer heat, old flames resurface with an intensity neither heart can ignore.",
+        tags: ["Jonaxx Stories", "Second Chance", "Summer Heat", "Filipino Fiction"]
+      },
+      {
+        id: "every-summer-after",
+        title: "Every Summer After",
+        author: "Carley Fortune",
+        category: "Contemporary Romance",
+        palette: { bg: "linear-gradient(155deg, #DF7F4E 0%, #9B4118 100%)", accent: "#FDECE3", text: "#FFF9F6" },
+        motif: `<svg viewBox="0 0 80 80" class="w-12 h-12 mx-auto opacity-90" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M16 54h48"/>
+          <path d="M24 54V38l16-12 16 12v16"/>
+          <circle cx="56" cy="24" r="5"/>
+        </svg>`,
+        quote: "Six summers to fall in love, one mistake to shatter it all, and a single weekend to find our way back.",
+        shortDesc: "A sweeping dual-timeline love story spanning six golden lakeside summers and one pivotal weekend.",
+        synopsis: "Persephone Fraser hasn't returned to the lakeside town of Barry's Bay since she made the biggest mistake of her life over a decade ago. When an unexpected call brings her back, she must face Sam Florek—her childhood best friend, first love, and the one person she never stopped missing.",
+        tags: ["Friends to Lovers", "Dual Timeline", "Nostalgic", "Lakeside Summer"]
+      }
+    ];
+
+    // Application State
+    let activeCategory = "all";
+    let searchQuery = "";
+    let sortBy = "curated";
+    let featuredIndex = 0;
+    let activeModalNovel = null;
+    let activeChapterIndex = 0;
+    let activePageIndex = 0;
+    let savedIds = JSON.parse(localStorage.getItem("readingNookSaved") || "[]");
+    let commentsByNovel = JSON.parse(localStorage.getItem("readingNookComments") || "{}");
+
+    // DOM Elements
+    const novelGrid = document.getElementById("novelGrid");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const allBooksFilterBtn = document.getElementById("allBooksFilterBtn");
+    const heroBadgeCount = document.getElementById("heroBadgeCount");
+    const sortSelect = document.getElementById("sortSelect");
+    const resultsCounter = document.getElementById("resultsCounter");
+    const emptyState = document.getElementById("emptyState");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+    // Featured Spotlight Elements
+    const featuredCoverSlot = document.getElementById("featuredCoverSlot");
+    const featuredGenre = document.getElementById("featuredGenre");
+    const featuredTitle = document.getElementById("featuredTitle");
+    const featuredAuthor = document.getElementById("featuredAuthor");
+    const featuredQuote = document.getElementById("featuredQuote");
+    const featuredDesc = document.getElementById("featuredDesc");
+    const featuredInspectBtn = document.getElementById("featuredInspectBtn");
+    const featuredBookmarkBtn = document.getElementById("featuredBookmarkBtn");
+    const featuredBookmarkIcon = document.getElementById("featuredBookmarkIcon");
+    const featuredBookmarkText = document.getElementById("featuredBookmarkText");
+    const shuffleFeaturedBtn = document.getElementById("shuffleFeaturedBtn");
+
+    // Modal & Paged Reader Elements
+    const novelModal = document.getElementById("novelModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalCoverSlot = document.getElementById("modalCoverSlot");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalAuthor = document.getElementById("modalAuthor");
+    const modalTags = document.getElementById("modalTags");
+    const modalQuote = document.getElementById("modalQuote");
+    const modalSynopsis = document.getElementById("modalSynopsis");
+    const modalBookmarkBtn = document.getElementById("modalBookmarkBtn");
+    const modalBookmarkIcon = document.getElementById("modalBookmarkIcon");
+    const modalBookmarkText = document.getElementById("modalBookmarkText");
+    const copyShareBtn = document.getElementById("copyShareBtn");
+
+    const modalReaderSection = document.getElementById("modalReaderSection");
+    const chapterTabs = document.getElementById("chapterTabs");
+    const chapterHeading = document.getElementById("chapterHeading");
+    const pageCounterBadge = document.getElementById("pageCounterBadge");
+    const chapterBody = document.getElementById("chapterBody");
+    const pagePills = document.getElementById("pagePills");
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const prevChapterBtn = document.getElementById("prevChapterBtn");
+    const nextChapterBtn = document.getElementById("nextChapterBtn");
+    const chapterProgressLabel = document.getElementById("chapterProgressLabel");
+
+    // Comments Elements
+    const commentForm = document.getElementById("commentForm");
+    const commentAuthorInput = document.getElementById("commentAuthorInput");
+    const commentTextInput = document.getElementById("commentTextInput");
+    const commentCharCount = document.getElementById("commentCharCount");
+    const commentChapterTag = document.getElementById("commentChapterTag");
+    const commentsList = document.getElementById("commentsList");
+    const commentCountLabel = document.getElementById("commentCountLabel");
+
+    // Saved Drawer Elements
+    const openSavedBtn = document.getElementById("openSavedBtn");
+    const closeSavedBtn = document.getElementById("closeSavedBtn");
+    const savedDrawerOverlay = document.getElementById("savedDrawerOverlay");
+    const savedDrawer = document.getElementById("savedDrawer");
+    const savedCountBadge = document.getElementById("savedCountBadge");
+    const savedListContainer = document.getElementById("savedListContainer");
+    const clearSavedBtn = document.getElementById("clearSavedBtn");
+    const copyReadingListBtn = document.getElementById("copyReadingListBtn");
+    const toast = document.getElementById("toast");
+
+    // Sync total novel count badges dynamically
+    heroBadgeCount.textContent = `${novels.length} Handpicked Stories`;
+    allBooksFilterBtn.textContent = `All Books (${novels.length})`;
+    resetFiltersBtn.textContent = `Show All ${novels.length} Books`;
+
+    // Helper: Escape HTML for user comments
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Helper: Build pages array from a chapter (supports either chapter.pages or chunked chapter.paragraphs)
+    function getChapterPages(chapter, paragraphsPerPage = 4) {
+      if (Array.isArray(chapter.pages) && chapter.pages.length > 0) {
+        return chapter.pages.map((p) => (Array.isArray(p) ? p : [p]));
+      }
+      const list = Array.isArray(chapter.paragraphs) ? chapter.paragraphs : [];
+      if (list.length === 0) return [[]];
+      const pages = [];
+      for (let i = 0; i < list.length; i += paragraphsPerPage) {
+        pages.push(list.slice(i, i + paragraphsPerPage));
+      }
+      return pages;
+    }
+
+    // Helper: Generate custom illustrated typographic book cover HTML
+    function buildBookCoverHTML(book, compact = false) {
+      return `
+        <div class="w-full h-full flex flex-col justify-between p-4 select-none relative" style="background: ${book.palette.bg}; color: ${book.palette.text};">
+          <div class="border border-white/25 rounded-lg h-full w-full p-3 flex flex-col justify-between items-center text-center">
+            <span class="text-[9px] uppercase tracking-[0.2em] opacity-80 font-semibold">${book.category.split(' ')[0]}</span>
+            <div class="my-auto">
+              ${book.motif}
+              <h4 class="font-serif font-bold ${compact ? 'text-sm' : 'text-base'} leading-snug mt-2.5 line-clamp-3 drop-shadow-xs">
+                ${book.title}
+              </h4>
+            </div>
+            <span class="text-[10px] tracking-wider uppercase opacity-85 font-medium border-t border-white/20 pt-1.5 w-full truncate">
+              ${book.author}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Helper: Show subtle toast notification
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    // Helper: Copy text reliably inside sandboxed iframes
+    function copyTextToClipboard(text, successMsg) {
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.style.position = "fixed";
+      tempArea.style.opacity = "0";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Unable to copy text");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // Toggle Bookmark / Reading List
+    function toggleSaveNovel(id) {
+      const idx = savedIds.indexOf(id);
+      const book = novels.find((n) => n.id === id);
+      if (idx === -1) {
+        savedIds.push(id);
+        showToast(`Saved "${book.title}" to Reading List`);
+      } else {
+        savedIds.splice(idx, 1);
+        showToast(`Removed "${book.title}"`);
+      }
+      localStorage.setItem("readingNookSaved", JSON.stringify(savedIds));
+      updateSavedUI();
+      renderFeaturedSpotlight();
+      renderBookshelf();
+      if (activeModalNovel && activeModalNovel.id === id) {
+        updateModalBookmarkState(activeModalNovel);
+      }
+    }
+
+    // Render Featured Spotlight Banner
+    function renderFeaturedSpotlight() {
+      const book = novels[featuredIndex];
+      const isSaved = savedIds.includes(book.id);
+
+      featuredCoverSlot.innerHTML = buildBookCoverHTML(book, true);
+      featuredGenre.textContent = book.category;
+      featuredTitle.textContent = book.title;
+      featuredAuthor.textContent = `Written by ${book.author}`;
+      featuredQuote.textContent = `"${book.quote}"`;
+      featuredDesc.textContent = book.shortDesc;
+
+      featuredInspectBtn.textContent = book.chapters ? "Read Full 3-Chapter Story" : "Read Full Synopsis";
+      featuredBookmarkIcon.innerHTML = isSaved ? "&#9829;" : "&#9825;";
+      featuredBookmarkIcon.className = isSaved ? "text-terracotta" : "";
+      featuredBookmarkText.textContent = isSaved ? "Saved in List" : "Save to Reading List";
+    }
+
+    // Render Main Bookshelf Grid
+    function renderBookshelf() {
+      const q = searchQuery.toLowerCase().trim();
+
+      let filtered = novels.filter((book) => {
+        const matchesCat = activeCategory === "all" || book.category === activeCategory;
+        const matchesQuery =
+          book.title.toLowerCase().includes(q) ||
+          book.author.toLowerCase().includes(q) ||
+          book.tags.some((t) => t.toLowerCase().includes(q)) ||
+          book.shortDesc.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (sortBy === "title") {
+        filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+      } else if (sortBy === "author") {
+        filtered = [...filtered].sort((a, b) => a.author.localeCompare(b.author));
+      }
+
+      resultsCounter.textContent =
+        filtered.length === novels.length
+          ? `Showing all ${novels.length} novels`
+          : `Showing ${filtered.length} of ${novels.length} novels`;
+
+      if (filtered.length === 0) {
+        novelGrid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      novelGrid.classList.remove("hidden");
+      emptyState.classList.add("hidden");
+      novelGrid.innerHTML = "";
+
+      filtered.forEach((book) => {
+        const isSaved = savedIds.includes(book.id);
+        const hasChapters = Array.isArray(book.chapters) && book.chapters.length > 0;
+        const novelComments = commentsByNovel[book.id] || [];
+        const card = document.createElement("article");
+        card.className =
+          "book-card group bg-white border border-sand rounded-3xl p-5 flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-terracotta/40 transition-all duration-300 cursor-pointer relative";
+
+        card.innerHTML = `
+          <div>
+            <!-- Top Row: Genre & Bookmark Button -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta bg-terracotta/10 px-2.5 py-1 rounded-full">
+                ${book.category}
+              </span>
+              <button
+                type="button"
+                data-bookmark-id="${book.id}"
+                aria-label="Bookmark ${book.title}"
+                class="bookmark-card-btn w-8 h-8 rounded-full border ${isSaved ? 'border-terracotta bg-terracotta/10 text-terracotta' : 'border-sand bg-cream/60 text-muted hover:text-terracotta hover:border-terracotta'} flex items-center justify-center text-sm transition-colors"
+                title="${isSaved ? 'Remove from Reading List' : 'Save to Reading List'}"
+              >
+                ${isSaved ? '&#9829;' : '&#9825;'}
+              </button>
+            </div>
+
+            <!-- Custom Illustrated Book Cover -->
+            <div class="w-40 h-56 mx-auto mb-5 rounded-xl book-spine-shadow overflow-hidden book-cover-art">
+              ${buildBookCoverHTML(book, true)}
+            </div>
+
+            <!-- Book Metadata -->
+            <h3 class="font-serif text-xl font-bold text-ink group-hover:text-terracotta transition-colors leading-snug mb-1">
+              ${book.title}
+            </h3>
+            <p class="text-xs font-semibold text-muted mb-3">by ${book.author}</p>
+            <p class="text-sm text-muted/95 leading-relaxed line-clamp-3 mb-4">
+              ${book.shortDesc}
+            </p>
+          </div>
+
+          <!-- Footer Tags & Read Action -->
+          <div class="pt-3 border-t border-sand/70 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-muted font-medium truncate">
+              #${book.tags[0]}${novelComments.length ? ` &bull; ${novelComments.length} ${novelComments.length === 1 ? 'note' : 'notes'}` : ''}
+            </span>
+            <span class="text-xs font-semibold text-terracotta inline-flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
+              ${hasChapters ? 'Read Story' : 'Explore'} <span>&rarr;</span>
+            </span>
+          </div>
+        `;
+
+        // Handle bookmark click without triggering modal
+        const bBtn = card.querySelector(".bookmark-card-btn");
+        bBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleSaveNovel(book.id);
+        });
+
+        // Open rich modal on card click
+        card.addEventListener("click", () => openNovelModal(book));
+        novelGrid.appendChild(card);
+      });
+    }
+
+    // Render Comments for the Active Novel
+    function renderComments(bookId) {
+      const list = commentsByNovel[bookId] || [];
+      commentCountLabel.textContent = `(${list.length})`;
+
+      if (list.length === 0) {
+        commentsList.innerHTML = `
+          <div class="text-center py-6 px-4 rounded-2xl bg-parchment/50 border border-sand/80">
+            <p class="text-sm font-medium text-ink/80 mb-0.5">No comments yet</p>
+            <p class="text-xs text-muted">Be the first to leave a note on this novel.</p>
+          </div>
+        `;
+        return;
+      }
+
+      commentsList.innerHTML = list
+        .map(
+          (c) => `
+            <div class="bg-white border border-sand rounded-2xl p-4 shadow-2xs">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-semibold text-sm text-ink">${escapeHTML(c.author)}</span>
+                  ${
+                    c.chapterLabel
+                      ? `<span class="px-2 py-0.5 rounded-full bg-parchment border border-sand text-[10px] font-medium text-muted">${escapeHTML(c.chapterLabel)}</span>`
+                      : ""
+                  }
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] text-muted">${escapeHTML(c.date)}</span>
+                  <button
+                    type="button"
+                    data-comment-id="${c.id}"
+                    class="delete-comment-btn text-xs text-muted hover:text-terracotta transition-colors"
+                    title="Delete comment"
+                    aria-label="Delete comment"
+                  >&times;</button>
+                </div>
+              </div>
+              <p class="text-sm text-ink/90 leading-relaxed whitespace-pre-line">${escapeHTML(c.text)}</p>
+            </div>
+          `
+        )
+        .join("");
+
+      commentsList.querySelectorAll(".delete-comment-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cid = btn.dataset.commentId;
+          commentsByNovel[bookId] = (commentsByNovel[bookId] || []).filter((item) => item.id !== cid);
+          localStorage.setItem("readingNookComments", JSON.stringify(commentsByNovel));
+          renderComments(bookId);
+          renderBookshelf();
+          showToast("Comment removed");
+        });
+      });
+    }
+
+    function syncCommentChapterTag(book) {
+      if (Array.isArray(book.chapters) && book.chapters.length > 0) {
+        commentChapterTag.textContent = `Tagging: Ch. ${activeChapterIndex + 1} • P. ${activePageIndex + 1}`;
+        commentChapterTag.classList.remove("hidden");
+      } else {
+        commentChapterTag.classList.add("hidden");
+      }
+    }
+
+    // Render Single Page inside Active Chapter
+    function renderChapterPage(book, chapterIdx, pageIdx) {
+      if (!book.chapters || !book.chapters.length) return;
+
+      activeChapterIndex = Math.max(0, Math.min(chapterIdx, book.chapters.length - 1));
+      const chapter = book.chapters[activeChapterIndex];
+      const pages = getChapterPages(chapter);
+      activePageIndex = Math.max(0, Math.min(pageIdx, pages.length - 1));
+
+      // Chapter tabs
+      chapterTabs.innerHTML = book.chapters
+        .map(
+          (_, idx) => `
+            <button
+              type="button"
+              data-chapter-idx="${idx}"
+              class="chapter-tab-btn px-3 py-1 rounded-full text-xs font-semibold transition-colors ${
+                idx === activeChapterIndex
+                  ? "bg-terracotta text-white shadow-xs"
+                  : "text-muted hover:text-ink"
+              }"
+            >
+              Ch. ${idx + 1}
+            </button>
+          `
+        )
+        .join("");
+
+      chapterTabs.querySelectorAll(".chapter-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderChapterPage(book, Number(btn.dataset.chapterIdx), 0);
+        });
+      });
+
+      chapterHeading.textContent = chapter.title;
+      pageCounterBadge.textContent = `Page ${activePageIndex + 1} of ${pages.length}`;
+      chapterBody.innerHTML = pages[activePageIndex]
+        .map((p) => `<p>${p}</p>`)
+        .join("");
+
+      // Page pills for jumping directly to any page in the chapter
+      pagePills.innerHTML = pages
+        .map(
+          (_, pIdx) => `
+            <button
+              type="button"
+              data-page-idx="${pIdx}"
+              class="page-pill-btn px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                pIdx === activePageIndex
+                  ? "bg-ink text-white border-ink"
+                  : "bg-cream text-muted border-sand hover:text-ink hover:border-terracotta"
+              }"
+            >
+              P. ${pIdx + 1}
+            </button>
+          `
+        )
+        .join("");
+
+      pagePills.querySelectorAll(".page-pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderChapterPage(book, activeChapterIndex, Number(btn.dataset.pageIdx));
+        });
+      });
+
+      chapterProgressLabel.textContent = `Chapter ${activeChapterIndex + 1} of ${book.chapters.length} • Page ${activePageIndex + 1} of ${pages.length}`;
+      prevPageBtn.disabled = activePageIndex === 0;
+      nextPageBtn.disabled = activePageIndex === pages.length - 1;
+      prevChapterBtn.disabled = activeChapterIndex === 0;
+      nextChapterBtn.disabled = activeChapterIndex === book.chapters.length - 1;
+      syncCommentChapterTag(book);
+    }
+
+    // Open Modal with Full Details, Optional Paged Chapter Reader & Comments
+    function openNovelModal(book) {
+      activeModalNovel = book;
+      activeChapterIndex = 0;
+      activePageIndex = 0;
+      modalCoverSlot.innerHTML = buildBookCoverHTML(book, true);
+      modalCategory.textContent = book.category;
+      modalTitle.textContent = book.title;
+      modalAuthor.textContent = `Written by ${book.author}`;
+      modalQuote.textContent = `"${book.quote}"`;
+      modalSynopsis.textContent = book.synopsis;
+      modalTags.innerHTML = book.tags
+        .map((tag) => `<span class="px-3 py-1 rounded-full bg-parchment border border-sand text-xs font-medium text-ink/80">#${tag}</span>`)
+        .join("");
+
+      if (Array.isArray(book.chapters) && book.chapters.length > 0) {
+        modalReaderSection.classList.remove("hidden");
+        renderChapterPage(book, 0, 0);
+      } else {
+        modalReaderSection.classList.add("hidden");
+      }
+
+      syncCommentChapterTag(book);
+      renderComments(book.id);
+
+      updateModalBookmarkState(book);
+      novelModal.classList.remove("hidden");
+      novelModal.classList.add("flex");
+      novelModal.querySelector("div").scrollTop = 0;
+      document.body.style.overflow = "hidden";
+    }
+
+    function updateModalBookmarkState(book) {
+      const isSaved = savedIds.includes(book.id);
+      modalBookmarkIcon.innerHTML = isSaved ? "&#9829;" : "&#9825;";
+      modalBookmarkText.textContent = isSaved ? "Saved in Reading List" : "Add to Reading List";
+    }
+
+    function closeNovelModal() {
+      novelModal.classList.add("hidden");
+      novelModal.classList.remove("flex");
+      document.body.style.overflow = "";
+      activeModalNovel = null;
+    }
+
+    // Update Saved Reading List Drawer
+    function updateSavedUI() {
+      savedCountBadge.textContent = savedIds.length;
+      savedListContainer.innerHTML = "";
+
+      if (savedIds.length === 0) {
+        savedListContainer.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <p class="font-serif text-lg font-semibold text-ink mb-1">Your reading list is empty</p>
+            <p class="text-xs text-muted">Tap the heart icon on any novel card to save stories you want to read next.</p>
+          </div>
+        `;
+        return;
+      }
+
+      savedIds.forEach((id) => {
+        const book = novels.find((n) => n.id === id);
+        if (!book) return;
+
+        const item = document.createElement("div");
+        item.className = "flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-sand";
+        item.innerHTML = `
+          <div class="w-12 h-16 rounded-lg shrink-0 overflow-hidden shadow-xs" style="background: ${book.palette.bg};"></div>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-serif font-bold text-sm text-ink truncate">${book.title}</h4>
+            <p class="text-xs text-muted truncate">by ${book.author}</p>
+            <button class="view-saved-btn text-[11px] font-semibold text-terracotta hover:underline mt-1">
+              ${book.chapters ? 'Read Story' : 'View Details'}
+            </button>
+          </div>
+          <button class="remove-saved-btn w-8 h-8 rounded-full hover:bg-parchment text-muted hover:text-terracotta flex items-center justify-center text-base" title="Remove">&times;</button>
+        `;
+
+        item.querySelector(".view-saved-btn").addEventListener("click", () => {
+          closeSavedDrawer();
+          openNovelModal(book);
+        });
+        item.querySelector(".remove-saved-btn").addEventListener("click", () => {
+          toggleSaveNovel(book.id);
+        });
+
+        savedListContainer.appendChild(item);
+      });
+    }
+
+    function openSavedDrawer() {
+      savedDrawerOverlay.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        savedDrawer.classList.remove("translate-x-full");
+      });
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSavedDrawer() {
+      savedDrawer.classList.add("translate-x-full");
+      setTimeout(() => {
+        savedDrawerOverlay.classList.add("hidden");
+        document.body.style.overflow = "";
+      }, 280);
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !searchQuery);
+      renderBookshelf();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderBookshelf();
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("active", "bg-terracotta", "text-white", "border-terracotta", "shadow-sm");
+          b.classList.add("bg-white", "text-muted", "border-sand");
+        });
+        btn.classList.add("active", "bg-terracotta", "text-white", "border-terracotta", "shadow-sm");
+        btn.classList.remove("bg-white", "text-muted", "border-sand");
+        activeCategory = btn.dataset.filter;
+        renderBookshelf();
+      });
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderBookshelf();
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      activeCategory = "all";
+      filterButtons.forEach((b, idx) => {
+        if (idx === 0) {
+          b.classList.add("active", "bg-terracotta", "text-white", "border-terracotta", "shadow-sm");
+          b.classList.remove("bg-white", "text-muted", "border-sand");
+        } else {
+          b.classList.remove("active", "bg-terracotta", "text-white", "border-terracotta", "shadow-sm");
+          b.classList.add("bg-white", "text-muted", "border-sand");
+        }
+      });
+      renderBookshelf();
+    });
+
+    // Featured Spotlight Controls
+    featuredInspectBtn.addEventListener("click", () => openNovelModal(novels[featuredIndex]));
+    featuredBookmarkBtn.addEventListener("click", () => toggleSaveNovel(novels[featuredIndex].id));
+    shuffleFeaturedBtn.addEventListener("click", () => {
+      featuredIndex = (featuredIndex + 1) % novels.length;
+      renderFeaturedSpotlight();
+    });
+
+    // Modal, Paged Chapter Reader & Comment Controls
+    closeModalBtn.addEventListener("click", closeNovelModal);
+    novelModal.addEventListener("click", (e) => {
+      if (e.target === novelModal) closeNovelModal();
+    });
+    modalBookmarkBtn.addEventListener("click", () => {
+      if (activeModalNovel) toggleSaveNovel(activeModalNovel.id);
+    });
+    copyShareBtn.addEventListener("click", () => {
+      if (!activeModalNovel) return;
+      const shareText = `Book Recommendation: "${activeModalNovel.title}" by ${activeModalNovel.author} — ${activeModalNovel.shortDesc}`;
+      copyTextToClipboard(shareText, "Book recommendation copied!");
+    });
+    prevPageBtn.addEventListener("click", () => {
+      if (activeModalNovel && activePageIndex > 0) {
+        renderChapterPage(activeModalNovel, activeChapterIndex, activePageIndex - 1);
+      }
+    });
+    nextPageBtn.addEventListener("click", () => {
+      if (activeModalNovel && activeModalNovel.chapters) {
+        const pages = getChapterPages(activeModalNovel.chapters[activeChapterIndex]);
+        if (activePageIndex < pages.length - 1) {
+          renderChapterPage(activeModalNovel, activeChapterIndex, activePageIndex + 1);
+        }
+      }
+    });
+    prevChapterBtn.addEventListener("click", () => {
+      if (activeModalNovel && activeChapterIndex > 0) {
+        renderChapterPage(activeModalNovel, activeChapterIndex - 1, 0);
+      }
+    });
+    nextChapterBtn.addEventListener("click", () => {
+      if (activeModalNovel && activeModalNovel.chapters && activeChapterIndex < activeModalNovel.chapters.length - 1) {
+        renderChapterPage(activeModalNovel, activeChapterIndex + 1, 0);
+      }
+    });
+
+    commentTextInput.addEventListener("input", () => {
+      commentCharCount.textContent = `${commentTextInput.value.length} / 600`;
+    });
+
+    commentForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!activeModalNovel) return;
+      const text = commentTextInput.value.trim();
+      if (!text) return;
+
+      const author = commentAuthorInput.value.trim() || "Reader";
+      const hasChapters = Array.isArray(activeModalNovel.chapters) && activeModalNovel.chapters.length > 0;
+      const chapterLabel = hasChapters ? `Ch. ${activeChapterIndex + 1} • P. ${activePageIndex + 1}` : null;
+
+      const newComment = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        author,
+        text,
+        chapterLabel,
+        date: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }),
+      };
+
+      if (!commentsByNovel[activeModalNovel.id]) {
+        commentsByNovel[activeModalNovel.id] = [];
+      }
+      commentsByNovel[activeModalNovel.id].unshift(newComment);
+      localStorage.setItem("readingNookComments", JSON.stringify(commentsByNovel));
+
+      commentTextInput.value = "";
+      commentCharCount.textContent = "0 / 600";
+      renderComments(activeModalNovel.id);
+      renderBookshelf();
+      showToast("Comment posted!");
+    });
+
+    // Saved Drawer Controls
+    openSavedBtn.addEventListener("click", openSavedDrawer);
+    closeSavedBtn.addEventListener("click", closeSavedDrawer);
+    savedDrawerOverlay.addEventListener("click", (e) => {
+      if (e.target === savedDrawerOverlay) closeSavedDrawer();
+    });
+    clearSavedBtn.addEventListener("click", () => {
+      savedIds = [];
+      localStorage.setItem("readingNookSaved", JSON.stringify(savedIds));
+      updateSavedUI();
+      renderFeaturedSpotlight();
+      renderBookshelf();
+      showToast("Reading list cleared");
+    });
+    copyReadingListBtn.addEventListener("click", () => {
+      if (savedIds.length === 0) {
+        showToast("Your reading list is empty");
+        return;
+      }
+      const listText = savedIds
+        .map((id, i) => {
+          const b = novels.find((n) => n.id === id);
+          return b ? `${i + 1}. ${b.title} by ${b.author}` : "";
+        })
+        .filter(Boolean)
+        .join("\n");
+      copyTextToClipboard(`My Reading List:\n${listText}`, "Reading list copied to clipboard!");
+    });
+
+    // Keyboard Escape Support
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!novelModal.classList.contains("hidden")) closeNovelModal();
+        if (!savedDrawerOverlay.classList.contains("hidden")) closeSavedDrawer();
+      }
+    });
+
+    // Initialize Application
+    renderFeaturedSpotlight();
+    renderBookshelf();
+    updateSavedUI();
+  </script>
+
+  <!-- Background Music: soft original instrumental loop -->
+  <style>
+    #backgroundMusicControl {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+      padding: 10px 14px;
+      border: 1px solid #E6DDD2;
+      border-radius: 999px;
+      background: rgba(250, 246, 241, .96);
+      color: #1E1B18;
+      box-shadow: 0 8px 24px rgba(30, 27, 24, .14);
+      backdrop-filter: blur(10px);
+      font: 500 12px/1.2 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    #backgroundMusicControl button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border: 0;
+      border-radius: 50%;
+      background: #B5583E;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    #backgroundMusicControl button:focus-visible,
+    #backgroundMusicControl input:focus-visible {
+      outline: 2px solid #94432C;
+      outline-offset: 3px;
+    }
+    #backgroundMusicControl input {
+      width: clamp(54px, 15vw, 82px);
+      accent-color: #B5583E;
+      cursor: pointer;
+    }
+    #backgroundMusicStatus {
+      white-space: nowrap;
+    }
+    @media (max-width: 420px) {
+      #backgroundMusicControl {
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        gap: 7px;
+        padding: 8px 10px;
+      }
+      #backgroundMusicStatus {
+        font-size: 11px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #backgroundMusicControl * {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  
+
+  <script>
+    (() => {
+      const toggle = document.getElementById("backgroundMusicToggle");
+      const status = document.getElementById("backgroundMusicStatus");
+      const volume = document.getElementById("backgroundMusicVolume");
+
+      let audioContext = null;
+      let masterGain = null;
+      let playing = false;
+      let timer = null;
+      let noteIndex = 0;
+
+      // Original, continuous cinematic string arrangement (soft bowed-violin feel).
+      // The melody is original and is not a transcription of an existing song.
+      const progression = [
+        [261.63, 329.63, 392.00],  // C
+        [220.00, 261.63, 329.63],  // Am
+        [174.61, 220.00, 261.63],  // F
+        [196.00, 246.94, 293.66]   // G
+      ];
+      const melody = [
+        392.00, 440.00, 493.88, 440.00,
+        392.00, 329.63, 392.00, 440.00,
+        523.25, 493.88, 440.00, 392.00,
+        349.23, 392.00, 440.00, 392.00
+      ];
+
+      function setupAudio() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          status.textContent = "Audio not supported";
+          toggle.disabled = true;
+          return false;
+        }
+        if (!audioContext) {
+          audioContext = new AudioContextClass();
+          masterGain = audioContext.createGain();
+          masterGain.gain.value = Number(volume.value);
+          masterGain.connect(audioContext.destination);
+        }
+        return true;
+      }
+
+      function playBowedNote(frequency, startAt, duration, gainLevel = 0.08) {
+        const voiceGain = audioContext.createGain();
+        const filter = audioContext.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(2400, startAt);
+        filter.Q.value = 0.7;
+        voiceGain.gain.setValueAtTime(0.0001, startAt);
+        voiceGain.gain.linearRampToValueAtTime(gainLevel, startAt + 0.22);
+        voiceGain.gain.setValueAtTime(gainLevel, startAt + Math.max(0.23, duration - 0.28));
+        voiceGain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+        filter.connect(voiceGain);
+        voiceGain.connect(masterGain);
+
+        // Two gently detuned partials plus a subtle vibrato create a warm string tone.
+        [1, 1.005].forEach((detune, index) => {
+          const osc = audioContext.createOscillator();
+          const partialGain = audioContext.createGain();
+          const vibrato = audioContext.createOscillator();
+          const vibratoDepth = audioContext.createGain();
+          osc.type = index === 0 ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(frequency * detune, startAt);
+          partialGain.gain.value = index === 0 ? 0.58 : 0.32;
+          vibrato.type = "sine";
+          vibrato.frequency.value = 5.1;
+          vibratoDepth.gain.value = frequency * 0.003;
+          vibrato.connect(vibratoDepth);
+          vibratoDepth.connect(osc.frequency);
+          osc.connect(partialGain);
+          partialGain.connect(filter);
+          vibrato.start(startAt);
+          osc.start(startAt);
+          osc.stop(startAt + duration + 0.04);
+          vibrato.stop(startAt + duration + 0.04);
+        });
+      }
+
+      function playPhrase() {
+        if (!playing || !audioContext) return;
+        const now = audioContext.currentTime;
+        const chordIndex = Math.floor(noteIndex / 4) % progression.length;
+        const chord = progression[chordIndex];
+
+        // Refresh the sustained chord every four melody notes for a seamless flow.
+        if (noteIndex % 4 === 0) {
+          chord.forEach((frequency, i) => {
+            playBowedNote(frequency, now, 5.75, i === 0 ? 0.022 : 0.016);
+          });
+          playBowedNote(chord[0] / 2, now, 5.8, 0.025);
+        }
+
+        playBowedNote(melody[noteIndex], now, 1.9, 0.075);
+        noteIndex = (noteIndex + 1) % melody.length;
+        timer = window.setTimeout(playPhrase, 1450);
+      }
+
+      async function startMusic() {
+        if (!setupAudio()) return;
+        try {
+          if (audioContext.state === "suspended") await audioContext.resume();
+          if (playing) return;
+          playing = true;
+          toggle.textContent = "Ⅱ";
+          toggle.setAttribute("aria-label", "Pause background music");
+          toggle.title = "Pause music";
+          status.textContent = "Music playing";
+          playPhrase();
+        } catch (error) {
+          playing = false;
+          status.textContent = "Tap to play music";
+        }
+      }
+
+      function pauseMusic() {
+        playing = false;
+        window.clearTimeout(timer);
+        toggle.textContent = "▶";
+        toggle.setAttribute("aria-label", "Play background music");
+        toggle.title = "Play music";
+        status.textContent = "Music paused";
+      }
+
+      toggle.addEventListener("click", () => {
+        if (playing) pauseMusic();
+        else startMusic();
+      });
+
+      volume.addEventListener("input", () => {
+        if (masterGain && audioContext) {
+          masterGain.gain.setTargetAtTime(Number(volume.value), audioContext.currentTime, 0.08);
+        }
+      });
+
+      // Try to start when the page opens. Browsers may require the visitor's
+      // first tap/click before allowing sound, so the play button remains available.
+      window.addEventListener("load", () => {
+        startMusic();
+      }, { once: true });
+
+      // If autoplay was blocked, the first interaction anywhere can unlock audio.
+      const unlockAudio = () => {
+        if (!playing) startMusic();
+        document.removeEventListener("pointerdown", unlockAudio);
+        document.removeEventListener("keydown", unlockAudio);
+      };
+      document.addEventListener("pointerdown", unlockAudio, { once: true });
+      document.addEventListener("keydown", unlockAudio, { once: true });
+    })();
+  </script>
+  <!-- Hidden YouTube Autoplay Trigger: tatin - hiwaga -->
+  <div id="hiwagaHiddenPlayerWrap" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;left:-9999px;">
+    <iframe
+      id="hiwagaYoutubeFrame"
+      width="1"
+      height="1"
+      src="https://www.youtube.com/embed/60sZCErnEC8?autoplay=1&mute=1&loop=1&playlist=60sZCErnEC8&enablejsapi=1"
+      title="tatin - hiwaga"
+      allow="autoplay; encrypted-media"
+    ></iframe>
+  </div>
+  <script>
+    (() => {
+      const iframe = document.getElementById("hiwagaYoutubeFrame");
+      if (!iframe) return;
+
+      const sendCommand = (func, args = []) => {
+        if (!iframe.contentWindow) return;
+        iframe.contentWindow.postMessage(
+          JSON.stringify({ event: "command", func, args }),
+          "*"
+        );
+      };
+
+      const unlockHiwaga = () => {
+        sendCommand("unMute");
+        sendCommand("playVideo");
+        document.removeEventListener("pointerdown", unlockHiwaga);
+        document.removeEventListener("keydown", unlockHiwaga);
+      };
+
+      window.addEventListener("load", () => {
+        sendCommand("playVideo");
+      }, { once: true });
+
+      document.addEventListener("pointerdown", unlockHiwaga, { once: true });
+      document.addEventListener("keydown", unlockHiwaga, { once: true });
+    })();
+  </script>
+
+</body>
+</html>
